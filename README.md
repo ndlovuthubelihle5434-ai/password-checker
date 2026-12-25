@@ -48,8 +48,8 @@ python -m pytest
 - How to test code that calls the internet by mocking `requests.get`
 
 ## Roadmap
-- [x] Passphrase generator (random words)
+- [ ] Passphrase generator (random words)
 - [ ] Load a larger common-password list (for example from SecLists)
-- [x] `--file` mode to check many passwords from a file
-- [x] Estimate crack time from entropy
+- [ ] `--file` mode to check many passwords from a file
+- [ ] Estimate crack time from entropy
 - [ ] Simple Flask web interface
