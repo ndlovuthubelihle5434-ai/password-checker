@@ -42,11 +42,14 @@ python -m pytest
 ```
 
 ## What I learned
-_Fill this in as you build._
+- How SHA-1 hashing works and why the HIBP API only needs a 5-character prefix (k-anonymity)
+- Why `secrets` is the right module for passwords and `random` is not
+- How to hide password input with `getpass`
+- How to test code that calls the internet by mocking `requests.get`
 
 ## Roadmap
-- [ ] Passphrase generator (random words)
+- [x] Passphrase generator (random words)
 - [ ] Load a larger common-password list (for example from SecLists)
-- [ ] `--file` mode to check many passwords from a file
-- [ ] Estimate crack time from entropy
+- [x] `--file` mode to check many passwords from a file
+- [x] Estimate crack time from entropy
 - [ ] Simple Flask web interface
