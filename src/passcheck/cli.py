@@ -4,7 +4,8 @@ import getpass
 import sys
 
 from .breach import BreachCheckError, check_breach
-from .generator import generate_password
+from .generator import (generate_passphrase, generate_password, load_wordlist,
+                        passphrase_entropy_bits)
 from .strength import check_strength
 
 
@@ -22,6 +23,12 @@ def build_parser() -> argparse.ArgumentParser:
     gen.add_argument("-l", "--length", type=int, default=16)
     gen.add_argument("-n", "--count", type=int, default=1)
     gen.add_argument("--no-symbols", action="store_true")
+
+    phrase = sub.add_parser("passphrase", help="Generate passphrases made of random words")
+    phrase.add_argument("-w", "--words", type=int, default=5)
+    phrase.add_argument("-n", "--count", type=int, default=1)
+    phrase.add_argument("-s", "--separator", default="-")
+    phrase.add_argument("--capitalize", action="store_true")
     return parser
 
 
@@ -56,11 +63,28 @@ def run_generate(length: int, count: int, no_symbols: bool) -> int:
     return 0
 
 
+def run_passphrase(words: int, count: int, separator: str, capitalize: bool) -> int:
+    try:
+        wordlist = load_wordlist()
+        for _ in range(count):
+            print(generate_passphrase(words, separator, capitalize, wordlist))
+    except ValueError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+    # Printed to stderr so the passphrases on stdout stay clean for copying or piping.
+    bits = passphrase_entropy_bits(words, len(wordlist))
+    print(f"\n~{bits:.0f} bits of entropy ({words} words from a list of {len(wordlist)}).",
+          file=sys.stderr)
+    return 0
+
+
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "check":
         return run_check(args.breach)
-    return run_generate(args.length, args.count, args.no_symbols)
+    if args.command == "generate":
+        return run_generate(args.length, args.count, args.no_symbols)
+    return run_passphrase(args.words, args.count, args.separator, args.capitalize)
 
 
 if __name__ == "__main__":

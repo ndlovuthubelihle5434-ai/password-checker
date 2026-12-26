@@ -28,6 +28,8 @@ python -m passcheck check --breach         # strength + breach lookup
 python -m passcheck generate               # one 16-character password
 python -m passcheck generate -l 24 -n 5    # five 24-character passwords
 python -m passcheck generate --no-symbols
+python -m passcheck passphrase              # 5 random words
+python -m passcheck passphrase -n 3 -w 6    # three 6-word passphrases
 ```
 
 ## How the breach check works
@@ -46,9 +48,10 @@ python -m pytest
 - Why `secrets` is the right module for passwords and `random` is not
 - How to hide password input with `getpass`
 - How to test code that calls the internet by mocking `requests.get`
+- How entropy is calculated for passphrases (words × log2 of the word-list size)
 
 ## Roadmap
-- [ ] Passphrase generator (random words)
+- [x] Passphrase generator (random words)
 - [ ] Load a larger common-password list (for example from SecLists)
 - [ ] `--file` mode to check many passwords from a file
 - [ ] Estimate crack time from entropy
